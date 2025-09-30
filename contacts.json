@@ -1,0 +1,76 @@
+{
+  "last_updated": "2025-09-30T00:43:10Z",
+  "contacts": [
+    {
+      "id": "general",
+      "name": "Kontakt Styret",
+      "position": "Generell henvendelse",
+      "email": "bntf@styret.no",
+      "sortOrder": 0
+    },
+    {
+      "id": "leder",
+      "name": "Ole Johan Opdal",
+      "position": "Leder",
+      "email": "leder@bntf.no",
+      "phone": "+47 991 28 740",
+      "sortOrder": 1
+    },
+    {
+      "id": "nestleder",
+      "name": "Navn ikke oppgitt",
+      "position": "Nestleder",
+      "email": "nestleder@bntf.no",
+      "phone": "+47 123 45 679",
+      "sortOrder": 2
+    },
+    {
+      "id": "styremedlem1",
+      "name": "John Søraunet",
+      "position": "Styremedlem 1",
+      "email": "Styremedlem-JSO@bntf.no",
+      "phone": "+47 456 02 668",
+      "sortOrder": 3
+    },
+    {
+      "id": "styremedlem2",
+      "name": "Jarle Steinnes",
+      "position": "Styremedlem 2",
+      "email": "styremedlem-jas@bntf.no",
+      "phone": "+47 123 45 681",
+      "sortOrder": 4
+    },
+    {
+      "id": "styremedlem3",
+      "name": "Kent Strengehagen Gungør",
+      "position": "Styremedlem 3",
+      "email": "styremedlem3@bntf.no",
+      "phone": "+47 406 15 390",
+      "sortOrder": 5
+    },
+    {
+      "id": "kasserer",
+      "name": "Kim Robert Heggvold",
+      "position": "Kasserer",
+      "email": "Kasserer@bntf.no",
+      "phone": "+47 474 15 157",
+      "sortOrder": 6
+    },
+    {
+      "id": "sekretaer",
+      "name": "Andre Halvorsen Lunde",
+      "position": "Sekretær",
+      "email": "Sekretaer@bntf.no",
+      "phone": "+47 123 45 684",
+      "sortOrder": 7
+    },
+    {
+      "id": "vara",
+      "name": "Navn ikke oppgitt",
+      "position": "Varamedlem",
+      "email": "vara@bntf.no",
+      "phone": "+47 123 45 685",
+      "sortOrder": 8
+    }
+  ]
+}

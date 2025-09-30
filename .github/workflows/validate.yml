@@ -1,0 +1,53 @@
+name: Validate Contacts
+
+on:
+  push:
+    paths:
+      - 'contacts.json'
+  pull_request:
+    paths:
+      - 'contacts.json'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '16'
+          
+      - name: Install Ajv CLI
+        run: npm install -g ajv-cli
+        
+      - name: Validate JSON Schema
+        run: ajv validate -s schema.json -d contacts.json
+
+      - name: Check email uniqueness
+        run: |
+          DUPLICATE_EMAILS=$(jq -r '.contacts[].email' contacts.json | sort | uniq -d)
+          if [ ! -z "$DUPLICATE_EMAILS" ]; then
+            echo "Error: Found duplicate emails:"
+            echo "$DUPLICATE_EMAILS"
+            exit 1
+          fi
+
+      - name: Check ID uniqueness
+        run: |
+          DUPLICATE_IDS=$(jq -r '.contacts[].id' contacts.json | sort | uniq -d)
+          if [ ! -z "$DUPLICATE_IDS" ]; then
+            echo "Error: Found duplicate IDs:"
+            echo "$DUPLICATE_IDS"
+            exit 1
+          fi
+
+      - name: Check sort order uniqueness
+        run: |
+          DUPLICATE_ORDERS=$(jq -r '.contacts[].sortOrder' contacts.json | sort -n | uniq -d)
+          if [ ! -z "$DUPLICATE_ORDERS" ]; then
+            echo "Error: Found duplicate sort orders:"
+            echo "$DUPLICATE_ORDERS"
+            exit 1
+          fi
